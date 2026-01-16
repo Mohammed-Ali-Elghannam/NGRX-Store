@@ -101,10 +101,10 @@ export class Login {
   onSubmit(event: Event) {
     event.preventDefault();
     if (this.loginForm().valid()) {
-      console.log("login Data", this.loginForm().value());
+      
       this.store.dispatch(authActions.login(this.loginForm().value()));
     } else {
-      console.log("form is not falid");
+      console.error("form is not valid");
     }
   }
 }

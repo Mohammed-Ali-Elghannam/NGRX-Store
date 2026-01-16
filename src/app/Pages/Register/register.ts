@@ -130,9 +130,8 @@ export class Register {
       const {rePassword , ...rest} = this.registerForm().value();
       const registerRequest = {id , ...rest};
       this.store.dispatch(authActions.register(registerRequest));
-      console.log("register Data", this.registerForm().value());
     } else {
-      console.log("form is not falid");
+      console.error("form is not valid");
     }
   }
 }
