@@ -3,13 +3,14 @@ import { CanActivateFn, Router } from "@angular/router";
 import { Store } from "@ngrx/store";
 import { authFeatures } from "../Store/auth/auth-feature";
 import { map } from "rxjs";
-import { NgToastService } from "ng-angular-popup";
+import { ToastrService } from "ngx-toastr";
+
 
 
 export const authGuard:CanActivateFn = () =>{
         const store = inject(Store);
         const router = inject(Router);
-        const toast = inject(NgToastService);
+        const toast = inject(ToastrService);
         return store.select(authFeatures.selectIsAuthenticated).pipe(
                 map((isAuthenticated) => {
                         if(!isAuthenticated){

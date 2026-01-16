@@ -11,10 +11,11 @@ import { toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-login',
-  imports: [RouterLink, Button, Field, FormsModule,FormErrors],
+  imports: [RouterLink, Button, Field, FormsModule, FormErrors],
   template: `
     
-  <div class="w-full max-w-md bg-white rounded-xl shadow-lg p-8">
+  <div
+  class="w-full max-w-xs sm:max-w-sm md:max-w-md lg:max-w-lg bg-white rounded-xl shadow-lg p-6 sm:p-8 mx-auto">
     
     <!-- Header -->
     <div class="text-center mb-6">
@@ -23,7 +24,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
     </div>
 
     <!-- Form -->
-    <form (ngSubmit)="onSubmit($event)" class="space-y-5">
+    <form (ngSubmit)="onSubmit($event)" class="space-y-5 p-2">
       <!-- UserName -->
       <div>
         <label class="block text-sm font-medium text-gray-700 mb-1">
@@ -83,15 +84,15 @@ import { toSignal } from '@angular/core/rxjs-interop';
 })
 export class Login {
   loginModel = signal({
-    username: '',
-    password: ''
+    username: 'johnd',
+    password: 'm38rmF$'
   });
 
-  loginForm = form(this.loginModel,(rootPath) => {
-    required(rootPath.username,{message:"UserName Is Required"});
-    minLength(rootPath.username,5 ,{message:"UserName must be 5 characters at least"});
-    required(rootPath.password,{message:"Password Is Required"});
-    minLength(rootPath.password,6 ,{message:"Password must be 6 characters at least"});
+  loginForm = form(this.loginModel, (rootPath) => {
+    required(rootPath.username, { message: "UserName Is Required" });
+    minLength(rootPath.username, 5, { message: "UserName must be 5 characters at least" });
+    required(rootPath.password, { message: "Password Is Required" });
+    minLength(rootPath.password, 6, { message: "Password must be 6 characters at least" });
   });
 
   private readonly store = inject(Store);

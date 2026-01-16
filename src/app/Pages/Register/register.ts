@@ -15,7 +15,8 @@ import { authActions } from '../../Core/Store/auth/auth-actions';
   imports: [RouterLink, Button, FormsModule, FormErrors, Field],
   template: `
     
-  <div class="w-full max-w-md bg-white rounded-xl shadow-lg p-8">
+  <div
+  class="w-full max-w-xs sm:max-w-sm md:max-w-md lg:max-w-lg bg-white rounded-xl shadow-lg p-6 sm:p-8 mx-auto">
     
     <!-- Header -->
     <div class="text-center mb-6">

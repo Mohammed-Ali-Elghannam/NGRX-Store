@@ -6,7 +6,8 @@ import { authActions } from "./auth-actions";
 import { catchError, map, of, switchMap } from "rxjs";
 import { MyStorage } from "../../Services/my-storage";
 import { extractToken } from "../../Util/extract-token";
-import { NgToastService } from "ng-angular-popup";
+import { ToastrService } from "ngx-toastr";
+
 
 
 export const loginEffect = createEffect(
@@ -15,7 +16,7 @@ export const loginEffect = createEffect(
                 authApi = inject(AuthApi),
                 router = inject(Router),
                 myStorage = inject(MyStorage),
-                toast = inject(NgToastService),
+                toast = inject(ToastrService),
         ) => {
                 return actions$.pipe(
                         ofType(authActions.login),
@@ -34,7 +35,7 @@ export const loginEffect = createEffect(
                                                 
                                         }),
                                         catchError((error) => {
-                                                toast.danger('Failed To Login','ERROR');
+                                                toast.error('Failed To Login','ERROR');
                                                 return of(authActions.loginFailure({ error: error.message }));
                                         })
                                 )
@@ -51,7 +52,7 @@ export const registerEffect = createEffect(
                 actions$ = inject(Actions),
                 authApi = inject(AuthApi),
                 router = inject(Router),
-                toast = inject(NgToastService),
+                toast = inject(ToastrService),
 
         ) => {
                 return actions$.pipe(
@@ -64,7 +65,7 @@ export const registerEffect = createEffect(
                                                 return authActions.registerSuccess();
                                         }),
                                         catchError((error) => {
-                                                 toast.danger('Failed To Register','ERROR');
+                                                 toast.error('Failed To Register','ERROR');
                                                 return of(authActions.registerFailure({ error: error.message }));
                                         })
                                 )
@@ -81,7 +82,7 @@ export const logoutEffect = createEffect(
                 actions$ = inject(Actions),
                 router = inject(Router),
                 myStorage = inject(MyStorage),
-                toast = inject(NgToastService),
+                toast = inject(ToastrService),
         ) => {
                 return actions$.pipe(
                         ofType(authActions.logout),

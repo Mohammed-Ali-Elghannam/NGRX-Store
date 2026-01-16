@@ -12,7 +12,7 @@ import { CurrencyPipe } from '@angular/common';
   selector: 'app-cart',
   imports: [LucideAngularModule, RouterLink, Button, CurrencyPipe],
   template: `
-    <div class="py-8 max-w-4xl mx-auto">
+    <div class="p-8 max-w-4xl mx-auto">
       <h1 class="text-3xl font-bold text-slate-900 mb-8">Shopping Cart</h1>
       <!-- Loading -->
 

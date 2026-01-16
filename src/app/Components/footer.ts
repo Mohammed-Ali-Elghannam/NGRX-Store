@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
+import { RouterLink } from "@angular/router";
 
 @Component({
   selector: 'app-footer',
-  imports: [],
+  imports: [RouterLink],
   template: `
     <footer class="bg-gray-900 text-gray-300">
   <div class="max-w-7xl mx-auto px-6 py-12">
@@ -24,10 +25,10 @@ import { Component } from '@angular/core';
           Shop
         </h3>
         <ul class="space-y-2 text-sm">
-          <li><a href="#" class="hover:text-white">Men</a></li>
-          <li><a href="#" class="hover:text-white">Women</a></li>
-          <li><a href="#" class="hover:text-white">Kids</a></li>
-          <li><a href="#" class="hover:text-white">Accessories</a></li>
+          <li><a routerLink="/products" class="hover:text-white">Men</a></li>
+          <li><a routerLink="/products" class="hover:text-white">Women</a></li>
+          <li><a routerLink="/products" class="hover:text-white">Kids</a></li>
+          <li><a routerLink="/products" class="hover:text-white">Accessories</a></li>
         </ul>
       </div>
 
@@ -36,10 +37,10 @@ import { Component } from '@angular/core';
           Company
         </h3>
         <ul class="space-y-2 text-sm">
-          <li><a href="#" class="hover:text-white">About Us</a></li>
-          <li><a href="#" class="hover:text-white">Careers</a></li>
-          <li><a href="#" class="hover:text-white">Press</a></li>
-          <li><a href="#" class="hover:text-white">Blog</a></li>
+          <li><a routerLink="/products" class="hover:text-white">About Us</a></li>
+          <li><a routerLink="/products" class="hover:text-white">Careers</a></li>
+          <li><a routerLink="/products" class="hover:text-white">Press</a></li>
+          <li><a routerLink="/products" class="hover:text-white">Blog</a></li>
         </ul>
       </div>
 
@@ -48,10 +49,10 @@ import { Component } from '@angular/core';
           Support
         </h3>
         <ul class="space-y-2 text-sm">
-          <li><a href="#" class="hover:text-white">Help Center</a></li>
-          <li><a href="#" class="hover:text-white">Returns</a></li>
-          <li><a href="#" class="hover:text-white">Shipping</a></li>
-          <li><a href="#" class="hover:text-white">Contact</a></li>
+          <li><a routerLink="/products" class="hover:text-white">Help Center</a></li>
+          <li><a routerLink="/products" class="hover:text-white">Returns</a></li>
+          <li><a routerLink="/products" class="hover:text-white">Shipping</a></li>
+          <li><a routerLink="/products" class="hover:text-white">Contact</a></li>
         </ul>
       </div>
     </div>

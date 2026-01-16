@@ -1,10 +1,10 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { NgToastComponent } from 'ng-angular-popup';
+
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet,NgToastComponent],
+  imports: [RouterOutlet],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

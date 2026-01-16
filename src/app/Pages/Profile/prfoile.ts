@@ -10,7 +10,7 @@ import { MyStorage } from '../../Core/Services/my-storage';
   selector: 'app-prfoile',
   imports: [LucideAngularModule],
   template: `
-    <div class="py-8 max-w-4xl mx-auto">
+    <div class="p-8 max-w-4xl mx-auto">
     <h1 class="text-3xl font-bold text-slate-900 mb-8">My Profile</h1>
     @if (loading()) {
       <div class="flex items-center justify-center">
@@ -102,10 +102,6 @@ import { MyStorage } from '../../Core/Services/my-storage';
       </div>
     </div>
     }
-    
-    
-    
-    
   </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
